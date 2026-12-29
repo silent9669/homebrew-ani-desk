@@ -1,6 +1,6 @@
 cask "ani-desk" do
-  version "1.0.10"
-  sha256 "d3defa9769915fc2016b1bf5c7b0ba10bfd3ea95690346e71f5d399a17f693dd"
+  version "1.0.0"
+  sha256 "8d2801138b86c210305a23ab128a8f4fc4ff2df779f8d74b3243e080494436fb"
 
   url "https://github.com/silent9669/ani-desk/releases/download/v#{version}/ani-desk_#{version}_aarch64.dmg"
   name "ani-desk"
