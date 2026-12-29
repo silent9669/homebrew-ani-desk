@@ -54,7 +54,7 @@ jobs:
 
   release-smoke:
     name: Published cask install smoke
-    if: github.event_name == 'workflow_dispatch' && inputs.full_validation
+    if: github.event_name == 'push' || inputs.full_validation
     runs-on: macos-latest
     needs: syntax
     timeout-minutes: 20
