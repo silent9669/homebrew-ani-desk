@@ -4,7 +4,7 @@ cask "ani-desk" do
 
   url "https://github.com/silent9669/ani-desk/releases/download/v#{version}/ani-desk_#{version}_aarch64.dmg"
   name "ani-desk"
-  desc "Netflix-inspired desktop app for anime streaming"
+  desc "Watch films and anime with translated captions, and read manga"
   homepage "https://github.com/silent9669/ani-desk"
 
   livecheck do

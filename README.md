@@ -5,6 +5,8 @@ This directory contains files that are copied into `silent9669/homebrew-ani-desk
 User install command:
 
 ```bash
+brew tap silent9669/ani-desk
+brew trust --cask silent9669/ani-desk/ani-desk
 brew install --cask silent9669/ani-desk/ani-desk
 ```
 

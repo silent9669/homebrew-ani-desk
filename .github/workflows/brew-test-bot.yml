@@ -50,7 +50,9 @@ jobs:
       - name: Audit cask structure
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: brew audit --cask --strict --arch arm silent9669/ani-desk/ani-desk
+        run: |
+          brew trust silent9669/ani-desk
+          brew audit --cask --strict --arch arm silent9669/ani-desk/ani-desk
 
   release-smoke:
     name: Published cask install smoke
@@ -59,28 +61,16 @@ jobs:
     needs: syntax
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Link checkout as tap
+      - name: Install with the commands from the README
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAP_DIR="$(brew --repository)/Library/Taps/silent9669/homebrew-ani-desk"
-          rm -rf "$TAP_DIR"
-          mkdir -p "$(dirname "$TAP_DIR")"
-          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
-
-      - name: Prepare brew test-bot
-        run: |
-          brew test-bot --only-cleanup-before
-          brew test-bot --only-setup
+          brew tap silent9669/ani-desk
+          brew trust --cask silent9669/ani-desk/ani-desk
+          brew install --cask silent9669/ani-desk/ani-desk
+          test -d /Applications/ani-desk.app
 
       - name: Audit published cask
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: brew audit --cask --strict --online --arch arm silent9669/ani-desk/ani-desk
-
-      - name: Install cask smoke
-        env:
-          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: brew install --cask silent9669/ani-desk/ani-desk
